@@ -62,12 +62,12 @@ export const publications: Publication[] = [
     description:
       "Presented at the SANS SIEM Summit on defining the right observability for security monitoring and how to apply the data collection principles to delivering security monitoring.",
     linkHref:
-      "https://www.sans.org/presentations/the-right-data-at-the-right-time/",
+      "https://web.archive.org/web/20240725011935/https://www.sans.org/presentations/the-right-data-at-the-right-time/",
     eventData: {
-      startDate: "2017-08-22",
-      endDate: "2017-08-22",
-      locationName: "SANS SIEM Summit",
-      locationAddress: "Austin, TX, USA",
+      startDate: "2019-10-07",
+      endDate: "2019-10-07",
+      locationName: "SANS SIEM Summit & Training 2019",
+      locationAddress: "Chicago, IL, USA",
       organizerName: "SANS Institute",
       organizerUrl: "https://www.sans.org/",
     },
@@ -90,7 +90,7 @@ export const publications: Publication[] = [
     description:
       "Presentation on enabling readiness and improving capabilities with evolving threat profiles and new skillsets for incident response teams.",
     linkHref:
-      "https://www.first.org/resources/papers/conf2019/1100-CSIRT-Schiltron-Final.pdf",
+      "https://www.jeff-bollinger.com/static/media/first-2019-csirt-schiltron.pdf",
     imageFit: "contain",
     eventData: {
       startDate: "2019-06-16",
@@ -200,7 +200,7 @@ export const publications: Publication[] = [
     description:
       "Participated in the Voices in Infosec LinkedIn Live event celebrating International Women in Engineering Day.",
     linkHref:
-      "https://www.inwed.org.uk/activity/voices-in-infosec-linkedin-live-event/",
+      "https://web.archive.org/web/20240304171009/https://www.inwed.org.uk/activity/voices-in-infosec-linkedin-live-event/",
   },
   {
     imageSrc: "/static/media/cisco-security-blogs.jpg",
@@ -318,8 +318,34 @@ export const publications: Publication[] = [
     description:
       "UNC School of Information and Library Science article on alumnus Jeff Bollinger and the Infosec Playbook publication.",
     linkHref:
-      "https://sils.unc.edu/news/2015/bollinger-infosec-book",
+      "https://web.archive.org/web/20240221215048/https://sils.unc.edu/news/2015/bollinger-infosec-book",
     imageFit: "contain",
+  },
+  {
+    imageSrc: "/static/media/sils-at-carolina-2015-fall-cover.jpg",
+    title: "SILS @Carolina Fall 2015: Alumni News",
+    description:
+      "UNC School of Information and Library Science alumni magazine noting the publication of Crafting the InfoSec Playbook by O'Reilly Media (page 27).",
+    linkHref:
+      "https://www.jeff-bollinger.com/static/media/sils-at-carolina-2015-fall.pdf#page=27",
+    publisher: {
+      name: "UNC School of Information and Library Science",
+      url: "https://sils.unc.edu/",
+    },
+  },
+  {
+    imageSrc: "/static/media/sils-at-carolina-2004-spring-masthead.jpg",
+    imageFit: "contain",
+    title:
+      "SILS students beat the attack: Game over Blaster, Nachi and Mydoom!",
+    description:
+      "2004 SILS newsletter feature on Jeff Bollinger's information security internship at Cisco Systems, defending the internal network against the Blaster, Nachi, and Mydoom worms (page 9).",
+    linkHref:
+      "https://www.jeff-bollinger.com/static/media/sils-at-carolina-2004-spring.pdf#page=9",
+    publisher: {
+      name: "UNC School of Information and Library Science",
+      url: "https://sils.unc.edu/",
+    },
   },
   {
     imageSrc: "/static/media/oreilly-author-page.png",

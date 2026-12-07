@@ -55,6 +55,8 @@ This doc explains where text and images live, and how to preview and deploy safe
    ```
 3. In the `additionalLinks` array, add items with `title` and `href`. To use a custom image, add `imageSrc: "/placeholders/your-file.svg"` (or a file in `/static/media/`).
 4. If a card crops awkwardly, add `imageFit: "contain"` and/or `imagePosition` to keep the full composition in view.
+5. Archive the new link: from `site/`, run `npm run archive`. It saves a PDF copy of every new link (publications and `llms.txt`) to `site/public/archive/` and updates `site/src/app/publications/archives.json`; cards then show an "Archive" link. Sites that block headless browsers fall back to the latest Wayback Machine capture. Open the new PDF to make sure it captured real content, not a bot-check page.
+6. Check for dead links: `npm run check-links`. If an original is gone, point `linkHref` at a Wayback Machine snapshot (or the local `/archive/` copy) so the card always goes somewhere valid.
 
 ### 4) Update images
 

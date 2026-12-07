@@ -1,5 +1,8 @@
 import Image from "next/image";
 import type { ProjectCardProps } from "@/types";
+import archives from "@/app/publications/archives.json";
+
+const archiveByUrl: Record<string, string> = archives;
 
 export function ProjectCard({
   imageSrc,
@@ -8,6 +11,7 @@ export function ProjectCard({
   linkHref,
   imageFit = "cover",
 }: ProjectCardProps) {
+  const archiveHref = archiveByUrl[linkHref];
   const fitClass =
     imageFit === "contain" ? "object-contain" : "object-cover";
 
@@ -27,7 +31,7 @@ export function ProjectCard({
         <p className="text-[rgba(0,229,229,0.45)] text-[11px] flex-1 leading-[1.6]">
           {description}
         </p>
-        <div className="mt-4">
+        <div className="mt-4 flex gap-4">
           <a
             href={linkHref}
             target="_blank"
@@ -36,6 +40,17 @@ export function ProjectCard({
           >
             Link &rarr;
           </a>
+          {archiveHref && (
+            <a
+              href={archiveHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Local copy saved in case the original moves or goes offline"
+              className="text-[10px] tracking-[2px] uppercase text-[rgba(0,229,229,0.35)] hover:text-terminal-cyan"
+            >
+              Archive
+            </a>
+          )}
         </div>
       </div>
     </div>

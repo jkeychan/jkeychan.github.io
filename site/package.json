@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "checksums": "cd public/static/media && shasum -a 256 Jeff_Bollinger-Resume-2026.* > SHA256SUMS",
     "predev": "npm run checksums",
-    "prebuild": "npm run checksums"
+    "prebuild": "npm run checksums",
+    "archive": "node scripts/archive-links.ts",
+    "check-links": "node scripts/check-links.ts"
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -29,7 +31,9 @@
     "@types/react-dom": "19.3.0",
     "eslint": "^10.15.0",
     "eslint-config-next": "^16.4.6",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3"
-  }
+  },
+  "type": "module"
 }
