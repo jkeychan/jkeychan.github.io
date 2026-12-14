@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ResumeViewer } from "../(components)/ResumeViewer";
+import { JsonLd } from "../(components)/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Resume / CV",
@@ -10,30 +12,7 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <>
-      {/* BreadcrumbList for Resume page */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: "https://www.jeff-bollinger.com/",
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Resume/CV",
-                item: "https://www.jeff-bollinger.com/resume/",
-              },
-            ],
-          }),
-        }}
-      />
+      <JsonLd data={breadcrumbSchema(["Resume/CV", "/resume/"])} />
       <main className="min-h-screen px-6 md:px-8 pt-8 pb-16 text-terminal-cyan">
         <div className="mx-auto max-w-5xl mb-8">
           <p className="text-[11px] tracking-[4px] uppercase text-terminal-cyan-35 mb-4">

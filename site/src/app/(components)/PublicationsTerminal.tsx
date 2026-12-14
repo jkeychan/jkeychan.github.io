@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { Cursor } from "./Cursor";
+import { TerminalPrompt } from "./TerminalPrompt";
 
 type Props = { total: number; onDone: () => void };
 
@@ -37,6 +39,8 @@ const SAMPLE_TITLES = [
   "Cloud Security Observability for Detection and Response",
 ];
 
+const FILENAMES = SAMPLE_TITLES.map(toFilename);
+
 const SIZES = ["24K", "148K", "18K", "32K", "21K", "44K", "38K", "29K", "17K", "52K", "36K", "27K"];
 
 export function PublicationsTerminal({ total, onDone }: Props) {
@@ -59,21 +63,21 @@ export function PublicationsTerminal({ total, onDone }: Props) {
   useEffect(() => {
     if (phase !== "extracting") return;
 
-    const filenames = SAMPLE_TITLES.map(toFilename);
     let i = 0;
+    let t: ReturnType<typeof setTimeout>;
 
     const iv = setInterval(() => {
-      if (i < filenames.length) {
+      if (i < FILENAMES.length) {
         const size = SIZES[i] ?? "22K";
         setLines((prev) => [
           ...prev,
-          { kind: "file", name: `experience/${filenames[i]}`, size: `(${size})` },
+          { kind: "file", name: `experience/${FILENAMES[i]}`, size: `(${size})` },
         ]);
         i++;
       } else {
         clearInterval(iv);
-        const remaining = total - filenames.length;
-        setTimeout(() => {
+        const remaining = total - FILENAMES.length;
+        t = setTimeout(() => {
           setLines((prev) => [
             ...prev,
             { kind: "more", text: `... ${remaining} more archived entries` },
@@ -85,7 +89,10 @@ export function PublicationsTerminal({ total, onDone }: Props) {
       }
     }, 75);
 
-    return () => clearInterval(iv);
+    return () => {
+      clearInterval(iv);
+      clearTimeout(t);
+    };
   }, [phase, total]);
 
   // Auto-scroll terminal output
@@ -109,15 +116,11 @@ export function PublicationsTerminal({ total, onDone }: Props) {
       aria-label="Extracting publications archive"
     >
       {/* Command line */}
-      <div className="mb-1">
-        <span className="text-terminal-cyan">jeff@terminal</span>
-        <span className="text-terminal-cyan-35">:</span>
-        <span className="text-[rgba(0,229,229,0.5)]">~</span>
-        <span className="text-terminal-cyan-35"> $ </span>
-        <span className="text-terminal-cyan">
-          tar -xzvf experience.tar.gz --directory=./experience
-        </span>
-      </div>
+      <TerminalPrompt
+        path="~"
+        cmd="tar -xzvf experience.tar.gz --directory=./experience"
+        className="mb-1"
+      />
 
       {/* Extracted filenames */}
       {lines.map((line, i) =>
@@ -141,40 +144,23 @@ export function PublicationsTerminal({ total, onDone }: Props) {
       )}
 
       {/* Idle cursor while waiting */}
-      {phase === "cmd" && (
-        <span
-          aria-hidden="true"
-          className="cursor-blink inline-block w-[8px] h-[13px] bg-terminal-cyan align-middle"
-        />
-      )}
+      {phase === "cmd" && <Cursor />}
 
       {/* Done line with blinking cursor */}
       {phase === "done" && (
         <div className="mt-2">
-          <span className="text-terminal-cyan">jeff@terminal</span>
-          <span className="text-terminal-cyan-35">:</span>
-          <span className="text-[rgba(0,229,229,0.5)]">~</span>
-          <span className="text-terminal-cyan-35"> $ </span>
-          <span className="text-terminal-cyan">ls -1 experience/ | head -5</span>
-          <br />
-          {SAMPLE_TITLES.slice(0, 5).map((t) => (
-            <div key={t} className="text-terminal-cyan-35 pl-2">
-              {toFilename(t)}
+          <TerminalPrompt path="~" cmd="ls -1 experience/ | head -5" />
+          {FILENAMES.slice(0, 5).map((name) => (
+            <div key={name} className="text-terminal-cyan-35 pl-2">
+              {name}
             </div>
           ))}
           <div className="text-terminal-cyan-35 pl-2 italic">
             ... and {total - 5} more
           </div>
-          <div className="mt-2">
-            <span className="text-terminal-cyan">jeff@terminal</span>
-            <span className="text-terminal-cyan-35">:</span>
-            <span className="text-[rgba(0,229,229,0.5)]">~</span>
-            <span className="text-terminal-cyan-35"> $ </span>
-            <span
-              aria-hidden="true"
-              className="cursor-blink inline-block w-[8px] h-[13px] bg-terminal-cyan align-middle"
-            />
-          </div>
+          <TerminalPrompt path="~" className="mt-2">
+            <Cursor />
+          </TerminalPrompt>
         </div>
       )}
     </div>

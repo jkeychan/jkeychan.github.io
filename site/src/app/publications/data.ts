@@ -1,4 +1,4 @@
-import type { Publication } from "@/types";
+import type { Link, Publication } from "@/types";
 
 export const publications: Publication[] = [
   {
@@ -25,6 +25,10 @@ export const publications: Publication[] = [
       "This blog discusses how LinkedIn rebuilt its security operations platform and teams, scaled to protect nearly 20,000 employees and more than 875 million members, and our approach and strategy to achieve this objective.",
     linkHref:
       "https://engineering.linkedin.com/blog/2022/-re-building-threat-detection-and-incident-response-at-linkedin",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "LinkedIn Engineering, 2022; how LinkedIn rebuilt its security operations platform to protect ~20,000 employees and 875M+ members",
+    },
     publisher: {
       name: "LinkedIn Engineering",
       url: "https://engineering.linkedin.com/",
@@ -37,6 +41,10 @@ export const publications: Publication[] = [
     description:
       "Co-authored this O'Reilly book on building an incident response program and creating the process, philosophy, and architecture for implementing an information security monitoring program. The book was also translated into Japanese.",
     linkHref: "https://www.infosecplaybook.com/",
+    llms: {
+      section: "Books",
+      summary: "co-authored O'Reilly book on building incident response programs and the process, philosophy, and architecture for security monitoring; ISBN 978-1491949405; translated into Japanese",
+    },
     imageFit: "contain",
     isbn: "978-1491949405",
     publisher: {
@@ -51,6 +59,10 @@ export const publications: Publication[] = [
       "Cisco blog post highlighting our encounter with a malspam campaign that misused the .IMG file extension and lessons learned.",
     linkHref:
       "https://blogs.cisco.com/security/disk-image-deception-incident-response",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "Cisco Talos/Security blog on a malspam campaign that misused the .IMG file extension",
+    },
     publisher: {
       name: "Cisco Systems, Inc.",
       url: "https://www.cisco.com/",
@@ -62,7 +74,13 @@ export const publications: Publication[] = [
     description:
       "Presented at the SANS SIEM Summit on defining the right observability for security monitoring and how to apply the data collection principles to delivering security monitoring.",
     linkHref:
+      "https://www.sans.org/presentations/the-right-data-at-the-right-time/",
+    waybackUrl:
       "https://web.archive.org/web/20240725011935/https://www.sans.org/presentations/the-right-data-at-the-right-time/",
+    llms: {
+      section: "Conference talks and presentations",
+      summary: "SANS SIEM Summit & Training, Chicago IL, 2019; observability principles for security monitoring",
+    },
     eventData: {
       startDate: "2019-10-07",
       endDate: "2019-10-07",
@@ -79,6 +97,10 @@ export const publications: Publication[] = [
       "Blog on pitfalls of overconfidence in cybersecurity incident response, highlighting the Dunning–Kruger effect and emphasizing robust methodology.",
     linkHref:
       "https://blogs.cisco.com/security/cognitive-bias-in-incident-response",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "Cisco blog co-authored with Gavin Reid on the Dunning–Kruger effect and methodology rigor in IR",
+    },
     publisher: {
       name: "Cisco Systems, Inc.",
       url: "https://www.cisco.com/",
@@ -91,6 +113,10 @@ export const publications: Publication[] = [
       "Presentation on enabling readiness and improving capabilities with evolving threat profiles and new skillsets for incident response teams.",
     linkHref:
       "https://www.jeff-bollinger.com/static/media/first-2019-csirt-schiltron.pdf",
+    llms: {
+      section: "Conference talks and presentations",
+      summary: "FIRST Annual Conference, Edinburgh, 2019; readiness and skills evolution for IR teams",
+    },
     imageFit: "contain",
     eventData: {
       startDate: "2019-06-16",
@@ -110,6 +136,11 @@ export const publications: Publication[] = [
       "Presentation at LACNIC 29 in Panama on applying cyber threat intelligence to incident response and detection engineering playbooks.",
     linkHref:
       "https://www.first.org/events/symposium/panama2018/program#pHow-Computer-Incident-Response-teams-use-Cyber-Threat-Intelligence-CTI-to-ensure-they-keep-up-with-the-miscreants",
+    llms: {
+      section: "Conference talks and presentations",
+      title: "How CIRTs use Cyber Threat Intelligence to keep up with the miscreants",
+      summary: "FIRST / LACNIC 29, Panama City, 2018",
+    },
     eventData: {
       startDate: "2018-04-30",
       endDate: "2018-05-04",
@@ -126,6 +157,10 @@ export const publications: Publication[] = [
     description:
       "InterOp Japan presentation on building a world class security team and demonstrating approaches with web filtering and intrusion detection.",
     linkHref: "https://archive.interop.jp/2017/en/about/",
+    llms: {
+      section: "Conference talks and presentations",
+      summary: "Interop Tokyo 2017; building a world-class security team with web filtering and IDS",
+    },
     eventData: {
       startDate: "2017-06-07",
       endDate: "2017-06-09",
@@ -141,6 +176,11 @@ export const publications: Publication[] = [
     description:
       "Presentation at Security B-Sides Asheville and LACNIC/LACNOG 26 on ad-ware threats in enterprise networks and mitigation lessons.",
     linkHref: "https://www.youtube.com/watch?v=zfIAifhRMto",
+    llms: {
+      section: "Conference talks and presentations",
+      title: 'Ad-Weary, "What Could Possibly Go Wrong?"',
+      summary: "Security B-Sides Asheville and LACNIC/LACNOG 26; adware threats in enterprise networks",
+    },
     videoId: "zfIAifhRMto",
     thumbnailUrl:
       "https://img.youtube.com/vi/zfIAifhRMto/hqdefault.jpg",
@@ -153,6 +193,10 @@ export const publications: Publication[] = [
       "Annual FIRST Technical Colloquium in Amsterdam producing hundreds of talks on incident handling, threat intelligence, malware analysis, and more.",
     linkHref:
       "https://www.first.org/events/colloquia/amsterdam2022/program#pFIRST-TC-Amsterdam-2020-Day-1",
+    llms: {
+      section: "Conference talks and presentations",
+      summary: "2022 program participation",
+    },
     eventData: {
       startDate: "2022-11-14",
       endDate: "2022-11-15",
@@ -170,6 +214,10 @@ export const publications: Publication[] = [
       "Cisco Live presentations covering web-based attacks and protections through HTTP/S inspection and web-based logging and monitoring.",
     linkHref:
       "https://www.alcatron.net/Cisco%20Live%202013%20Melbourne/Cisco%20Live%20Content/Security/BRKSEC-2010%20%20The%20State%20of%20Web%20Security%20-%20Attack%20and%20Response.pdf",
+    llms: {
+      section: "Conference talks and presentations",
+      summary: "Cisco Live Melbourne, 2013; HTTP/S inspection, web logging, and monitoring",
+    },
     eventData: {
       startDate: "2013-03-05",
       endDate: "2013-03-08",
@@ -188,6 +236,11 @@ export const publications: Publication[] = [
       "Discussed enterprise scale security observability for incident response and threat detection on the Google Cloud Security Podcast.",
     linkHref:
       "https://cloud.withgoogle.com/cloudsecurity/podcast/ep96-cloud-security-observability-for-detection-and-response/",
+    llms: {
+      section: "Podcasts and video",
+      title: "Cloud Security Observability for Detection and Response",
+      summary: "Google Cloud Security Podcast",
+    },
     publisher: {
       name: "Google Cloud",
       url: "https://cloud.withgoogle.com/",
@@ -200,7 +253,13 @@ export const publications: Publication[] = [
     description:
       "Participated in the Voices in Infosec LinkedIn Live event celebrating International Women in Engineering Day.",
     linkHref:
+      "https://www.inwed.org.uk/activity/voices-in-infosec-linkedin-live-event/",
+    waybackUrl:
       "https://web.archive.org/web/20240304171009/https://www.inwed.org.uk/activity/voices-in-infosec-linkedin-live-event/",
+    llms: {
+      section: "Podcasts and video",
+      title: "Voices in Infosec LinkedIn Live — International Women in Engineering Day",
+    },
   },
   {
     imageSrc: "/static/media/cisco-security-blogs.jpg",
@@ -208,6 +267,10 @@ export const publications: Publication[] = [
     description:
       "Collection of security blog posts authored for Cisco covering incident response, web security, and threat analysis.",
     linkHref: "https://blogs.cisco.com/author/jeffbollinger",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "collected security posts on incident response, web security, and threat analysis",
+    },
     imageFit: "contain",
     publisher: {
       name: "Cisco Systems, Inc.",
@@ -223,6 +286,10 @@ export const publications: Publication[] = [
       "Podcast episode discussing how Cisco uses its own Web Security Appliance to protect its enterprise network.",
     linkHref:
       "https://podcasts.apple.com/us/podcast/how-cisco-uses-web-security-appliance-to-protect-its/id343898585?i=1000370866442",
+    llms: {
+      section: "Podcasts and video",
+      summary: "protecting an enterprise network with Cisco's Web Security Appliance",
+    },
   },
   {
     imageSrc: "/static/media/zdnet-linkedin-cut-time.jpeg",
@@ -232,6 +299,11 @@ export const publications: Publication[] = [
       "ZDNet coverage of how LinkedIn dramatically reduced its mean time to detect security threats through platform modernization.",
     linkHref:
       "https://www.zdnet.com/article/linkedin-has-massively-cut-the-time-it-takes-to-detect-security-threats-heres-how-it-did-it/",
+    llms: {
+      section: "Press and interviews",
+      title: "LinkedIn has massively cut the time it takes to detect security threats",
+      summary: "ZDNet",
+    },
   },
   {
     imageSrc:
@@ -241,6 +313,11 @@ export const publications: Publication[] = [
       "RSA Conference review of Crafting the Infosec Playbook, highlighting the book's approach to security monitoring and incident response.",
     linkHref:
       "https://www.rsaconference.com/library/blog/crafting-the-infosec-playbook-security-monitoring-and-incident-response-master-pl",
+    llms: {
+      section: "Reviews and citations of *Crafting the Infosec Playbook*",
+      title: "Crafting the Infosec Playbook: Security Monitoring and Incident Response Master Plan",
+      summary: "RSA Conference review",
+    },
   },
   {
     imageSrc: "/static/media/siem-books-amazon.jpeg",
@@ -249,6 +326,11 @@ export const publications: Publication[] = [
       "Crafting the Infosec Playbook featured among the highest-rated SIEM books on Amazon by Solutions Review.",
     linkHref:
       "https://solutionsreview.com/security-information-event-management/the-6-highest-rated-siem-books-available-on-amazon/",
+    llms: {
+      section: "Reviews and citations of *Crafting the Infosec Playbook*",
+      title: "The 6 highest-rated SIEM books on Amazon",
+      summary: "Solutions Review",
+    },
   },
   {
     imageSrc:
@@ -259,6 +341,11 @@ export const publications: Publication[] = [
       "The Register interview on the dangers of ego and confirmation bias in cybersecurity incident response.",
     linkHref:
       "https://www.theregister.com/2016/07/27/cisco_warns_responders_drop_ego_assimilate_with_the_ir_playbook/",
+    llms: {
+      section: "Press and interviews",
+      title: "Confirmation bias in incident response",
+      summary: "The Register interview",
+    },
   },
   {
     imageSrc: "/static/media/acm-sigcas-responsible-disclosure.jpeg",
@@ -267,6 +354,11 @@ export const publications: Publication[] = [
       "ACM SIGCAS Computers and Society publication on responsible vulnerability disclosure practices.",
     linkHref:
       "https://dl.acm.org/doi/abs/10.1145/1111635.1111636",
+    llms: {
+      section: "Featured articles and blog posts",
+      title: "Responsible Disclosure",
+      summary: "ACM SIGCAS Computers and Society publication",
+    },
   },
   {
     imageSrc: "/static/media/splunk-book-review.jpeg",
@@ -275,6 +367,11 @@ export const publications: Publication[] = [
       "Splunk's recommended cybersecurity reading list featuring Crafting the Infosec Playbook.",
     linkHref:
       "https://www.splunk.com/en_us/blog/learn/cybersecurity-infosec-books.html",
+    llms: {
+      section: "Reviews and citations of *Crafting the Infosec Playbook*",
+      title: "Cybersecurity / infosec recommended reading",
+      summary: "Splunk",
+    },
   },
   {
     imageSrc: "/static/media/cisco-cybersecurity-threat-hunting.jpg",
@@ -283,6 +380,9 @@ export const publications: Publication[] = [
       "Quoted in the Cisco Cybersecurity Series whitepaper on threat hunting methodologies and best practices.",
     linkHref:
       "https://www.cisco.com/c/dam/global/en_uk/products/collateral/cybersecurity-series-2019-threat-hunting.pdf",
+    llms: {
+      section: "Reviews and citations of *Crafting the Infosec Playbook*",
+    },
     publisher: {
       name: "Cisco Systems, Inc.",
       url: "https://www.cisco.com/",
@@ -295,6 +395,10 @@ export const publications: Publication[] = [
       "Cisco IT case study on deploying web security appliances to protect the enterprise network.",
     linkHref:
       "https://www.cisco.com/c/dam/en_us/about/ciscoitatwork/borderless_networks/docs/cisco_it_case_study_wsa.pdf",
+    llms: {
+      section: "Case studies",
+      summary: "deploying web security appliances to protect the enterprise",
+    },
     publisher: {
       name: "Cisco Systems, Inc.",
       url: "https://www.cisco.com/",
@@ -307,6 +411,11 @@ export const publications: Publication[] = [
       "Case study on CSIRT's deployment of network-based intrusion prevention systems in Cisco data centers.",
     linkHref:
       "https://www.cisco.com/c/dam/en_us/about/ciscoitatwork/downloads/ciscoitatwork/pdf/CSIRT_Network-Based_Intrusion_Prevention_System_Case_Study.pdf",
+    llms: {
+      section: "Case studies",
+      title: "CSIRT Network-Based Intrusion Prevention System Case Study",
+      summary: "Cisco data center IPS deployment",
+    },
     publisher: {
       name: "Cisco Systems, Inc.",
       url: "https://www.cisco.com/",
@@ -318,7 +427,14 @@ export const publications: Publication[] = [
     description:
       "UNC School of Information and Library Science article on alumnus Jeff Bollinger and the Infosec Playbook publication.",
     linkHref:
+      "https://sils.unc.edu/news/2015/bollinger-infosec-book",
+    waybackUrl:
       "https://web.archive.org/web/20240221215048/https://sils.unc.edu/news/2015/bollinger-infosec-book",
+    llms: {
+      section: "Press and interviews",
+      title: "Article on Jeff Bollinger and the Infosec Playbook",
+      summary: "UNC School of Information and Library Science",
+    },
     imageFit: "contain",
   },
   {
@@ -328,6 +444,10 @@ export const publications: Publication[] = [
       "UNC School of Information and Library Science alumni magazine noting the publication of Crafting the InfoSec Playbook by O'Reilly Media (page 27).",
     linkHref:
       "https://www.jeff-bollinger.com/static/media/sils-at-carolina-2015-fall.pdf#page=27",
+    llms: {
+      section: "Press and interviews",
+      summary: "UNC SILS alumni magazine note on the publication of *Crafting the InfoSec Playbook* (page 27)",
+    },
     publisher: {
       name: "UNC School of Information and Library Science",
       url: "https://sils.unc.edu/",
@@ -342,6 +462,10 @@ export const publications: Publication[] = [
       "2004 SILS newsletter feature on Jeff Bollinger's information security internship at Cisco Systems, defending the internal network against the Blaster, Nachi, and Mydoom worms (page 9).",
     linkHref:
       "https://www.jeff-bollinger.com/static/media/sils-at-carolina-2004-spring.pdf#page=9",
+    llms: {
+      section: "Press and interviews",
+      summary: "UNC SILS newsletter, Spring 2004; feature on Jeff's information security internship at Cisco Systems (page 9)",
+    },
     publisher: {
       name: "UNC School of Information and Library Science",
       url: "https://sils.unc.edu/",
@@ -353,6 +477,11 @@ export const publications: Publication[] = [
     description:
       "Jeff Bollinger's author profile on O'Reilly Media, publisher of Crafting the Infosec Playbook.",
     linkHref: "https://www.oreilly.com/pub/au/6508",
+    llms: {
+      section: "Books",
+      title: "O'Reilly author page for Jeff Bollinger",
+      summary: "publisher profile",
+    },
     imageFit: "contain",
   },
   {
@@ -363,6 +492,11 @@ export const publications: Publication[] = [
       "Crafting the Infosec Playbook listed on the curated Awesome Incident Response resource collection on GitHub.",
     linkHref:
       "https://github.com/meirwah/awesome-incident-response",
+    llms: {
+      section: "Reviews and citations of *Crafting the Infosec Playbook*",
+      title: "Awesome Incident Response",
+      summary: "curated GitHub resource list including the book",
+    },
     imageFit: "contain",
   },
   {
@@ -385,7 +519,12 @@ export const publications: Publication[] = [
     description:
       "Live discussion on breaking into the cybersecurity field with a focus on incident response career paths.",
     linkHref:
-      "https://www.youtube.com/live/Bkbgzz4L8J4?si=mKI1oR0ZdrgR4-Jb",
+      "https://www.youtube.com/live/Bkbgzz4L8J4",
+    llms: {
+      section: "Podcasts and video",
+      title: "Breaking into Cybersecurity with Jeff Bollinger — Incident Response",
+      summary: "career paths into IR",
+    },
     videoId: "Bkbgzz4L8J4",
     thumbnailUrl:
       "https://img.youtube.com/vi/Bkbgzz4L8J4/hqdefault.jpg",
@@ -399,10 +538,73 @@ export const publications: Publication[] = [
     description:
       "Discussion on balancing automation with human intuition in security operations and incident response.",
     linkHref: "https://www.youtube.com/watch?v=1QfJwvNb_Uk",
+    llms: {
+      section: "Podcasts and video",
+      title: "The Role of Human Intuition in Addressing Security Challenges (video)",
+      summary: "video recording of the Detection at Scale interview; balancing automation with human judgment in security ops",
+    },
     videoId: "1QfJwvNb_Uk",
     thumbnailUrl:
       "https://img.youtube.com/vi/1QfJwvNb_Uk/hqdefault.jpg",
     uploadDate: "2024-05-07T09:35:30-07:00",
     imageFit: "contain",
+  },
+];
+
+/** Listed in llms.txt (and archived and link-checked) but not shown as cards. */
+export const extraLinks: Link[] = [
+  {
+    title: "Amazon author page for Jeff Bollinger",
+    linkHref:
+      "https://www.amazon.com/Jeff-Bollinger/e/B00SPXA73Y",
+    llms: {
+      section: "Books",
+      summary: "author profile aggregating books and bio",
+    },
+  },
+  {
+    title: "Big Security — Mining Mountains of Log Data to Find Bad Stuff",
+    linkHref:
+      "https://blogs.cisco.com/security/big-security-mining-mountains-of-log-data-to-find-bad-stuff-2",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "Cisco blog on enterprise-scale log mining for threat detection",
+    },
+  },
+  {
+    title: "To SIEM or Not to SIEM? Part I",
+    linkHref:
+      "https://blogs.cisco.com/security/to-siem-or-not-to-siem-part-i",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "Cisco blog on the pros and cons of SIEM vs. log management",
+    },
+  },
+  {
+    title: "To SIEM or Not to SIEM? Part II",
+    linkHref:
+      "https://blogs.cisco.com/security/to-siem-or-not-to-siem-part-ii",
+    llms: {
+      section: "Featured articles and blog posts",
+      summary: "Cisco blog on SIEM correlation engines",
+    },
+  },
+  {
+    title: "Re-writing the CSIRT Playbook",
+    linkHref:
+      "https://www.jeff-bollinger.com/static/media/first-2013-rewriting-the-csirt-playbook.pdf",
+    llms: {
+      section: "Conference talks and presentations",
+      summary: "FIRST Technical Colloquium Amsterdam, 2013; foundational talk on building a structured CSIRT playbook",
+    },
+  },
+  {
+    title: "The Role of Human Intuition in Addressing Security Challenges (Detection at Scale podcast)",
+    linkHref:
+      "https://panther.com/podcasts/linkedins-jeff-bollinger-on-the-role-of-human-intuition-in-addressing-security-challenges",
+    llms: {
+      section: "Podcasts and video",
+      summary: "Panther's Detection at Scale podcast episode page with show notes",
+    },
   },
 ];

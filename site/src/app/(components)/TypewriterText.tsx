@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 export type TypewriterTextProps = {
@@ -32,53 +32,46 @@ export function TypewriterText({
   const [phase, setPhase] = useState<"typing" | "holding" | "deleting">(
     "typing",
   );
-  const timeoutRef = useRef<number | null>(null);
-  const phrase = useMemo(() => phrases[index] ?? "", [phrases, index]);
+  const phrase = phrases[index] ?? "";
 
   useEffect(() => {
     // Reduced motion renders the full phrase directly; nothing to animate
     if (prefersReducedMotion) return;
 
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-
+    let t: number | undefined;
     if (phase === "typing") {
       if (display.length < phrase.length) {
-        timeoutRef.current = window.setTimeout(() => {
+        t = window.setTimeout(() => {
           setDisplay(phrase.slice(0, display.length + 1));
         }, typingMsPerChar);
       } else {
-        timeoutRef.current = window.setTimeout(
+        t = window.setTimeout(
           () => setPhase("holding"),
           holdBeforeDeleteMs,
         );
       }
     } else if (phase === "deleting") {
       if (display.length > 0) {
-        timeoutRef.current = window.setTimeout(() => {
+        t = window.setTimeout(() => {
           setDisplay(phrase.slice(0, display.length - 1));
         }, deletingMsPerChar);
       } else {
         const next = index + 1;
         if (next < phrases.length || loop) {
-          timeoutRef.current = window.setTimeout(() => {
+          t = window.setTimeout(() => {
             setIndex(next < phrases.length ? next : 0);
             setPhase("typing");
           }, 0);
         }
       }
     } else if (phase === "holding") {
-      timeoutRef.current = window.setTimeout(
+      t = window.setTimeout(
         () => setPhase("deleting"),
         holdBeforeNextMs,
       );
     }
 
-    return () => {
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    };
+    return () => window.clearTimeout(t);
   }, [
     display,
     phrase,

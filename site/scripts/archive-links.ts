@@ -9,8 +9,8 @@ import {
   MANIFEST_PATH,
   archiveFileName,
   collectLinks,
+  fetchPdf,
   isPdfUrl,
-  originalUrl,
   withoutWaybackToolbar,
 } from "./links.ts";
 
@@ -46,7 +46,7 @@ const context = await browser.newContext({
 });
 const failures: string[] = [];
 
-for (const { url, video } of collectLinks()) {
+for (const { url, href, video } of collectLinks()) {
   if (video) continue;
   const file = archiveFileName(url);
   const dest = `${ARCHIVE_DIR}/${file}`;
@@ -59,27 +59,29 @@ for (const { url, video } of collectLinks()) {
 
   try {
     if (isPdfUrl(url)) {
-      const res = await context.request.get(url, { timeout: 120_000 });
-      const type = res.headers()["content-type"] ?? "";
-      if (!res.ok() || !type.includes("pdf")) {
+      const { res, type, isPdf } = await fetchPdf(context, href, 120_000);
+      if (!isPdf) {
         throw new Error(`HTTP ${res.status()} ${type}`);
       }
       writeFileSync(dest, await res.body());
     } else {
       let page = await context.newPage();
-      if (!(await load(page, withoutWaybackToolbar(url)).catch(() => false))) {
-        // Site is down or blocks headless browsers; use the latest Wayback capture.
-        await page.close();
-        page = await context.newPage();
-        const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-        const wayback = `https://web.archive.org/web/${today}if_/${originalUrl(url)}`;
-        if (!(await load(page, wayback))) {
-          throw new Error("blocked, and no usable Wayback capture");
+      try {
+        if (!(await load(page, withoutWaybackToolbar(href)).catch(() => false))) {
+          // Site is down or blocks headless browsers; use the latest Wayback capture.
+          await page.close();
+          page = await context.newPage();
+          const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+          const wayback = `https://web.archive.org/web/${today}if_/${url}`;
+          if (!(await load(page, wayback))) {
+            throw new Error("blocked, and no usable Wayback capture");
+          }
         }
+        await page.emulateMedia({ media: "screen" });
+        await page.pdf({ path: dest, format: "Letter", printBackground: true });
+      } finally {
+        await page.close();
       }
-      await page.emulateMedia({ media: "screen" });
-      await page.pdf({ path: dest, format: "Letter", printBackground: true });
-      await page.close();
     }
     manifest[url] = `/archive/${file}`;
     console.log(`saved  ${file}`);
