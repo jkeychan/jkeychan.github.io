@@ -1,33 +1,30 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import type { APIResponse, BrowserContext } from "playwright";
-import { publications } from "../src/app/publications/data.ts";
+import { extraLinks, publications } from "../src/app/publications/data.ts";
 import { SITE_URL } from "../src/lib/schema.ts";
 
 const SITE_DIR = new URL("..", import.meta.url).pathname;
 export const ARCHIVE_DIR = `${SITE_DIR}public/archive`;
 export const MANIFEST_PATH = `${SITE_DIR}src/app/publications/archives.json`;
+export const LLMS_PATH = `${SITE_DIR}public/llms.txt`;
 
 const OWN_SITE = `${SITE_URL}/`;
 const VIDEO_HOSTS = /(^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/;
 
 const WAYBACK = /^https?:\/\/web\.archive\.org\/web\/(\d+)[a-z_]*\/(.+)$/;
 
-/** Every external content link on the site: publication cards plus llms.txt. */
-export function collectLinks(): { url: string; video: boolean }[] {
-  const llms = readFileSync(`${SITE_DIR}public/llms.txt`, "utf8");
-  const llmsUrls = [...llms.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map(
-    (m) => m[1],
-  );
-  const urls = new Set([...publications.map((p) => p.linkHref), ...llmsUrls]);
-  return [...urls]
-    .filter((url) => !url.startsWith(OWN_SITE))
-    .map((url) => ({ url, video: VIDEO_HOSTS.test(new URL(url).hostname) }));
-}
-
-/** The page Wayback captured, or the URL itself if it isn't a Wayback link. */
-export function originalUrl(url: string): string {
-  return url.match(WAYBACK)?.[2] ?? url;
+/**
+ * Every external content link on the site. `url` is the original (the archive
+ * key); `href` is where visitors are sent, a Wayback snapshot if the original is gone.
+ */
+export function collectLinks(): { url: string; href: string; video: boolean }[] {
+  return [...publications, ...extraLinks]
+    .filter((l) => !l.linkHref.startsWith(OWN_SITE))
+    .map((l) => ({
+      url: l.linkHref,
+      href: l.waybackUrl ?? l.linkHref,
+      video: VIDEO_HOSTS.test(new URL(l.linkHref).hostname),
+    }));
 }
 
 /** Wayback URL rewritten to hide the Wayback toolbar in the snapshot. */
@@ -38,7 +35,7 @@ export function withoutWaybackToolbar(url: string): string {
 
 /** Readable, collision-free file name for a link's archived copy. */
 export function archiveFileName(url: string): string {
-  const { hostname, pathname } = new URL(originalUrl(url));
+  const { hostname, pathname } = new URL(url);
   const slug = `${hostname.replace(/^www\./, "")}${pathname}`
     .toLowerCase()
     .replace(/\.pdf$/, "")
@@ -50,7 +47,7 @@ export function archiveFileName(url: string): string {
 }
 
 export function isPdfUrl(url: string): boolean {
-  return new URL(originalUrl(url)).pathname.toLowerCase().endsWith(".pdf");
+  return new URL(url).pathname.toLowerCase().endsWith(".pdf");
 }
 
 /** Fetches a PDF link; `isPdf` is true only for a successful PDF response. */

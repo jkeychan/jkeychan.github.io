@@ -46,7 +46,7 @@ async function check(context: BrowserContext, url: string): Promise<Result> {
 
 const browser = await chromium.launch();
 const context = await browser.newContext();
-const queue = collectLinks().map((l) => l.url);
+const queue = collectLinks().map((l) => l.href);
 const results: Result[] = [];
 
 async function worker() {

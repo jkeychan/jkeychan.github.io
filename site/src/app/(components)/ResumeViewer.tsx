@@ -1,7 +1,9 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { Cursor } from "./Cursor";
+import { TerminalPrompt } from "./TerminalPrompt";
 
 const MEDIA = "/static/media/";
 const PDF_SRC = `${MEDIA}Jeff_Bollinger-Resume-2026.pdf`;
@@ -74,26 +76,8 @@ async function checksums(): Promise<Sum[]> {
   );
 }
 
-function Cursor() {
-  return (
-    <span
-      className="cursor-blink inline-block w-[8px] h-[13px] bg-terminal-cyan align-middle ml-1"
-      aria-hidden="true"
-    />
-  );
-}
-
-function Prompt({ cmd, children }: { cmd: string; children?: ReactNode }) {
-  return (
-    <div>
-      <span className="text-terminal-cyan">jeff@terminal</span>
-      <span className="text-terminal-cyan-35">:</span>
-      <span className="text-[rgba(0,229,229,0.5)]">~/documents/resume</span>
-      <span className="text-terminal-cyan-35"> $ </span>
-      <span className="text-terminal-cyan">{cmd}</span>
-      {children}
-    </div>
-  );
+function Prompt({ cmd }: { cmd?: string }) {
+  return <TerminalPrompt path="~/documents/resume" cmd={cmd} />;
 }
 
 function ProgressBar({ value }: { value: number }) {
@@ -188,7 +172,7 @@ export function ResumeViewer() {
     <>
       <div className="w-full bg-terminal-bg p-6 text-[13px] leading-[1.9]">
         <Prompt cmd="ls -lh" />
-        {phase === "ls" && <Cursor />}
+        {phase === "ls" && <Cursor className="ml-1" />}
 
         {reached("hash") && (
           <>
@@ -206,7 +190,7 @@ export function ResumeViewer() {
                   .join("\n")}
               </pre>
             ) : (
-              <Cursor />
+              <Cursor className="ml-1" />
             )}
           </>
         )}
@@ -247,15 +231,15 @@ export function ResumeViewer() {
                 ? "Launching viewer"
                 : "Opened in viewer below."}
             </span>
-            {phase === "done" && <Cursor />}
+            {phase === "done" && <Cursor className="ml-1" />}
           </div>
         )}
 
         {phase === "viewer" && (
           <div className="mt-3">
-            <Prompt cmd="">
-              <Cursor />
-            </Prompt>
+            <TerminalPrompt path="~/documents/resume">
+              <Cursor className="ml-1" />
+            </TerminalPrompt>
           </div>
         )}
       </div>

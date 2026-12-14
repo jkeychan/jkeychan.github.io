@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "checksums": "cd public/static/media && shasum -a 256 Jeff_Bollinger-Resume-*.* > SHA256SUMS",
-    "predev": "npm run checksums",
-    "prebuild": "npm run checksums",
+    "llms": "node scripts/llms.ts",
+    "predev": "npm run checksums && npm run llms",
+    "prebuild": "npm run checksums && npm run llms",
     "archive": "node scripts/archive-links.ts",
     "check-links": "node scripts/check-links.ts"
   },

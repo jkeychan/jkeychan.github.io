@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { Cursor } from "./Cursor";
+import { TerminalPrompt } from "./TerminalPrompt";
 
 type Props = { total: number; onDone: () => void };
 
@@ -114,15 +116,11 @@ export function PublicationsTerminal({ total, onDone }: Props) {
       aria-label="Extracting publications archive"
     >
       {/* Command line */}
-      <div className="mb-1">
-        <span className="text-terminal-cyan">jeff@terminal</span>
-        <span className="text-terminal-cyan-35">:</span>
-        <span className="text-[rgba(0,229,229,0.5)]">~</span>
-        <span className="text-terminal-cyan-35"> $ </span>
-        <span className="text-terminal-cyan">
-          tar -xzvf experience.tar.gz --directory=./experience
-        </span>
-      </div>
+      <TerminalPrompt
+        path="~"
+        cmd="tar -xzvf experience.tar.gz --directory=./experience"
+        className="mb-1"
+      />
 
       {/* Extracted filenames */}
       {lines.map((line, i) =>
@@ -146,22 +144,12 @@ export function PublicationsTerminal({ total, onDone }: Props) {
       )}
 
       {/* Idle cursor while waiting */}
-      {phase === "cmd" && (
-        <span
-          aria-hidden="true"
-          className="cursor-blink inline-block w-[8px] h-[13px] bg-terminal-cyan align-middle"
-        />
-      )}
+      {phase === "cmd" && <Cursor />}
 
       {/* Done line with blinking cursor */}
       {phase === "done" && (
         <div className="mt-2">
-          <span className="text-terminal-cyan">jeff@terminal</span>
-          <span className="text-terminal-cyan-35">:</span>
-          <span className="text-[rgba(0,229,229,0.5)]">~</span>
-          <span className="text-terminal-cyan-35"> $ </span>
-          <span className="text-terminal-cyan">ls -1 experience/ | head -5</span>
-          <br />
+          <TerminalPrompt path="~" cmd="ls -1 experience/ | head -5" />
           {FILENAMES.slice(0, 5).map((name) => (
             <div key={name} className="text-terminal-cyan-35 pl-2">
               {name}
@@ -170,16 +158,9 @@ export function PublicationsTerminal({ total, onDone }: Props) {
           <div className="text-terminal-cyan-35 pl-2 italic">
             ... and {total - 5} more
           </div>
-          <div className="mt-2">
-            <span className="text-terminal-cyan">jeff@terminal</span>
-            <span className="text-terminal-cyan-35">:</span>
-            <span className="text-[rgba(0,229,229,0.5)]">~</span>
-            <span className="text-terminal-cyan-35"> $ </span>
-            <span
-              aria-hidden="true"
-              className="cursor-blink inline-block w-[8px] h-[13px] bg-terminal-cyan align-middle"
-            />
-          </div>
+          <TerminalPrompt path="~" className="mt-2">
+            <Cursor />
+          </TerminalPrompt>
         </div>
       )}
     </div>

@@ -43,7 +43,7 @@ function publicationSchema(card: Publication): Record<string, unknown> {
     "@type": schemaType,
     name: card.title,
     description: card.description || card.title,
-    url: card.linkHref,
+    url: card.waybackUrl ?? card.linkHref,
     image: `${SITE_URL}${card.imageSrc}`,
     author: PERSON,
   };

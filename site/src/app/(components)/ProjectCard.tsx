@@ -9,6 +9,7 @@ export function ProjectCard({
   title,
   description,
   linkHref,
+  waybackUrl,
   imageFit = "cover",
 }: ProjectCardProps) {
   const archiveHref = archiveByUrl[linkHref];
@@ -33,7 +34,7 @@ export function ProjectCard({
         </p>
         <div className="mt-4 flex gap-4">
           <a
-            href={linkHref}
+            href={waybackUrl ?? linkHref}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[10px] tracking-[2px] uppercase text-terminal-cyan-60 hover:text-terminal-cyan"
