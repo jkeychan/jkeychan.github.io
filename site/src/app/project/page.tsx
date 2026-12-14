@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/schema";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   alternates: {
-    canonical: "https://www.jeff-bollinger.com/publications",
+    canonical: `${SITE_URL}/publications`,
   },
 };
 

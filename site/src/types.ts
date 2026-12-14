@@ -22,10 +22,7 @@ export type Publication = {
   eventData?: EventData;
 };
 
-export type ProjectCardProps = {
-  imageSrc: string;
-  title: string;
-  description: string;
-  linkHref: string;
-  imageFit?: "cover" | "contain";
-};
+export type ProjectCardProps = Pick<
+  Publication,
+  "imageSrc" | "title" | "description" | "linkHref" | "imageFit"
+>;

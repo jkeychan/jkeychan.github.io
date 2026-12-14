@@ -30,6 +30,13 @@ const PHASES = [
 ] as const;
 type Phase = (typeof PHASES)[number];
 
+// Phases that just pause before advancing.
+const TIMED_STEPS: Partial<Record<Phase, { next: Phase; ms: number }>> = {
+  check: { next: "open", ms: 900 },
+  open: { next: "progress", ms: 600 },
+  done: { next: "viewer", ms: 700 },
+};
+
 type Sum = { name: string; actual: string | null; ok: boolean };
 
 async function sha256Hex(url: string): Promise<string> {
@@ -129,34 +136,28 @@ export function ResumeViewer() {
   }, [phase]);
 
   useEffect(() => {
-    if (phase === "check") {
-      const t = setTimeout(() => setPhase("open"), 900);
-      return () => clearTimeout(t);
-    }
-    if (phase === "open") {
-      const t = setTimeout(() => setPhase("progress"), 600);
-      return () => clearTimeout(t);
-    }
+    const step = TIMED_STEPS[phase];
+    if (!step) return;
+    const t = setTimeout(() => setPhase(step.next), step.ms);
+    return () => clearTimeout(t);
   }, [phase]);
 
   useEffect(() => {
     if (phase !== "progress") return;
     let p = 0;
+    let t: ReturnType<typeof setTimeout>;
     const iv = setInterval(() => {
       p = Math.min(p + Math.random() * 18 + 4, 100);
       setProgress(Math.floor(p));
       if (p >= 100) {
         clearInterval(iv);
-        setTimeout(() => setPhase("done"), 200);
+        t = setTimeout(() => setPhase("done"), 200);
       }
     }, 60);
-    return () => clearInterval(iv);
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase !== "done") return;
-    const t = setTimeout(() => setPhase("viewer"), 700);
-    return () => clearTimeout(t);
+    return () => {
+      clearInterval(iv);
+      clearTimeout(t);
+    };
   }, [phase]);
 
   const reached = (p: Phase) => PHASES.indexOf(phase) >= PHASES.indexOf(p);

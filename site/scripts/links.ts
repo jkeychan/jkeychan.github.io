@@ -1,12 +1,14 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import type { APIResponse, BrowserContext } from "playwright";
 import { publications } from "../src/app/publications/data.ts";
+import { SITE_URL } from "../src/lib/schema.ts";
 
-export const SITE_DIR = new URL("..", import.meta.url).pathname;
+const SITE_DIR = new URL("..", import.meta.url).pathname;
 export const ARCHIVE_DIR = `${SITE_DIR}public/archive`;
 export const MANIFEST_PATH = `${SITE_DIR}src/app/publications/archives.json`;
 
-const OWN_SITE = "https://www.jeff-bollinger.com/";
+const OWN_SITE = `${SITE_URL}/`;
 const VIDEO_HOSTS = /(^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/;
 
 const WAYBACK = /^https?:\/\/web\.archive\.org\/web\/(\d+)[a-z_]*\/(.+)$/;
@@ -49,4 +51,15 @@ export function archiveFileName(url: string): string {
 
 export function isPdfUrl(url: string): boolean {
   return new URL(originalUrl(url)).pathname.toLowerCase().endsWith(".pdf");
+}
+
+/** Fetches a PDF link; `isPdf` is true only for a successful PDF response. */
+export async function fetchPdf(
+  context: BrowserContext,
+  url: string,
+  timeout: number,
+): Promise<{ res: APIResponse; type: string; isPdf: boolean }> {
+  const res = await context.request.get(url, { timeout });
+  const type = res.headers()["content-type"] ?? "";
+  return { res, type, isPdf: res.ok() && type.includes("pdf") };
 }

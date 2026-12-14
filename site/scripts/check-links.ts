@@ -1,7 +1,7 @@
 // Visits every external link in a real browser (many sites block plain HTTP
 // clients) and exits non-zero if any are dead.
 import { chromium, type BrowserContext } from "playwright";
-import { collectLinks, isPdfUrl } from "./links.ts";
+import { collectLinks, fetchPdf, isPdfUrl } from "./links.ts";
 
 const SOFT_404 =
   /not found|page can.t be found|page doesn.t exist|no longer available|temporarily unavailable/i;
@@ -16,10 +16,9 @@ type Result = {
 
 async function check(context: BrowserContext, url: string): Promise<Result> {
   if (isPdfUrl(url)) {
-    const res = await context.request.get(url, { timeout: 60_000 });
-    const type = res.headers()["content-type"] ?? "";
+    const { res, type, isPdf } = await fetchPdf(context, url, 60_000);
     const verdict =
-      res.ok() && type.includes("pdf")
+      isPdf
         ? "ok"
         : res.status() === 404 || res.status() === 410
           ? "dead"
