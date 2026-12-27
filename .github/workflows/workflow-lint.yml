@@ -19,8 +19,14 @@ jobs:
           persist-credentials: false
 
       - name: Install and run actionlint
+        env:
+          VERSION: 1.7.12
+          SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
         run: |
-          bash <(curl -sSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          archive="actionlint_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/${archive}"
+          echo "${SHA256}  ${archive}" | sha256sum --check
+          tar -xzf "${archive}" actionlint
           ./actionlint
 
   zizmor:
@@ -40,7 +46,8 @@ jobs:
         uses: jaxxstorm/action-install-gh-release@25e24d2d23ae098373794ef1d6faecb48ee52da8 # v3.0.0
         with:
           repo: zizmorcore/zizmor
-          tag: latest
+          tag: v1.33.1
+          digest: 3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
           rename-to: zizmor
 
       - name: Run zizmor
@@ -74,7 +81,8 @@ jobs:
         uses: jaxxstorm/action-install-gh-release@25e24d2d23ae098373794ef1d6faecb48ee52da8 # v3.0.0
         with:
           repo: sethvargo/ratchet
-          tag: latest
+          tag: v0.12.0
+          digest: e1fb026d93d84020cc4354dd3fdc667f6e03f04d017edcc4a2bddfc78c1efb56
 
       - name: Run ratchet
         run: |

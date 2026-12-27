@@ -1,6 +1,6 @@
 ## How to edit content and images (Home, Publications, Resume)
 
-This doc explains where text and images live, and how to preview and deploy safely using the `gh-pages` staging flow.
+This doc explains where text and images live, and how to preview and deploy safely.
 
 ### 1) Quick file map
 
@@ -26,7 +26,7 @@ This doc explains where text and images live, and how to preview and deploy safe
 - Static files served as-is:
   - Images and documents: `site/public/static/media/*`
   - Placeholder images (auto-generated SVGs): `site/public/placeholders/*`
-  - SEO files (served by gh-pages): `site/public/sitemap.xml`, `site/public/robots.txt`
+  - SEO files: `site/public/sitemap.xml`, `site/public/robots.txt`
 
 ### 2) Edit the Home page text
 
@@ -80,17 +80,11 @@ npm run dev -p 3000
 # Visit http://127.0.0.1:3000
 ```
 
-### 6) Commit, push, and deploy to staging (gh-pages)
+### 6) Commit and deploy
 
-1. Commit your edits on the feature branch:
-   ```bash
-   git add -A
-   git commit -m "content: home/publications updates"
-   git push origin feat/static-next-export
-   ```
-2. In GitHub → Actions, run the workflow: "Build → gh-pages branch (manual)" with ref `feat/static-next-export`.
-3. Ensure GitHub Pages is configured to serve from the `gh-pages` branch (Settings → Pages → Source: `gh-pages` / root).
-4. After the run completes, hard-refresh the live site.
+1. Commit your edits on a branch, push it, and open a PR to `main`. The "Pages Preview (PR)" workflow lints and builds the site.
+2. Merge the PR. The "Pages Production" workflow builds `site/` and deploys it to GitHub Pages.
+3. After the run completes, hard-refresh the live site.
 
 ### 7) Keep sitemaps and robots in sync
 
@@ -103,6 +97,6 @@ npm run dev -p 3000
 
 - All external links open in a new tab by default (`target="_blank"`).
 - Card ALT text is derived from the `title` field.
-- If you see Pages serving older files, re-run the `gh-pages` manual workflow and hard-refresh (CDN cache).
+- If you see Pages serving older files, run "Pages Production" manually from GitHub → Actions on `main` and hard-refresh (CDN cache).
 
 
